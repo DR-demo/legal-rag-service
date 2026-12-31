@@ -1,13 +1,13 @@
 """项目统一入口
-    python tt.py serve                      启动 FastAPI 服务 (自动打开 http://127.0.0.1:8000)
-    python tt.py serve --backend local_lora 指定生成后端启动
-    python tt.py all                        一条龙: 切分 -> 训练 -> 评估
-    python tt.py all --profile fast         用小样本快速验证链路 (几分钟)
-    python tt.py split                      只切 held-out 评估集
-    python tt.py gen --num 200              弱监督数据生成 (调 DeepSeek)
-    python tt.py train                      只训练
-    python tt.py eval                       只评估
-    python tt.py infer --question "违约金约定为合同金额的50%，能否请求减少？"
+    python main.py serve                      启动 FastAPI 服务 (自动打开 http://127.0.0.1:8000)
+    python main.py serve --backend local_lora 指定生成后端启动
+    python main.py all                        一条龙: 切分 -> 训练 -> 评估
+    python main.py all --profile fast         用小样本快速验证链路 (几分钟)
+    python main.py split                      只切 held-out 评估集
+    python main.py gen --num 200              弱监督数据生成 (调 DeepSeek)
+    python main.py train                      只训练
+    python main.py eval                       只评估
+    python main.py infer --question "违约金约定为合同金额的50%，能否请求减少？"
 
 档位 (profile) 决定用哪套数据和训练几轮, 全量与快速验证的切换只靠 --profile,
 代码路径完全一致. 档位只影响三件事:
@@ -15,7 +15,7 @@
     data/test_{profile}.json    泛化测试集
     num_train_epochs / max_new_tokens
 
-tt.py 只把子命令转成对 src/ 下模块的调用并透传参数
+main.py 只把子命令转成对 src/ 下模块的调用并透传参数
 每个子命令都能独立重跑
 """
 import os

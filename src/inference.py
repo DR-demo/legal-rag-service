@@ -75,7 +75,7 @@ def main():
     lora_path = args.lora_path or lora_cfg["lora_path"]
     if not os.path.isdir(lora_path):
         print(f"[错误] 未找到 LoRA 权重目录: {lora_path}")
-        print("请先运行: python tt.py train")
+        print("请先运行: python main.py train")
         raise SystemExit(1)
 
     print("正在加载微调模型...")

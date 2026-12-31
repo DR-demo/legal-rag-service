@@ -8,7 +8,7 @@
   POST /api/ask            问答 (非流式)
   POST /api/ask/stream     问答 (SSE 流式, 页面默认走这个)
 
-启动: python tt.py serve  (默认 http://127.0.0.1:8000)
+启动: python main.py serve  (默认 http://127.0.0.1:8000)
 """
 import os
 import re
@@ -34,7 +34,7 @@ with open(os.path.join(PROJECT_ROOT, "configs", "config.yaml"), "r", encoding="u
 SERVE_CFG = CONFIG["serving"]
 BACKEND_CFG = CONFIG["backends"]
 RAG_CFG = CONFIG["rag"]
-# tt.py serve --backend 通过环境变量覆盖配置里的默认值
+# main.py serve --backend 通过环境变量覆盖配置里的默认值
 SERVE_CFG["backend"] = os.environ.get("PROJECT3_BACKEND") or SERVE_CFG["backend"]
 WEB_DIR = os.path.join(PROJECT_ROOT, SERVE_CFG["web_dir"])
 

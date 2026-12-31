@@ -32,21 +32,24 @@
 
 ---
 
-## 一、启动服务（不用下载任何模型）
+## 一、启动服务
 
-项目里已经有两套本地模型，都是现成的，直接就能跑：
+### 第 1 步：准备本地模型（首次克隆必做）
+
+模型权重合计约 1.5GB，超过 GitHub 单文件上限，不随仓库分发。克隆后按 `models/README.md` 从 ModelScope 下载到对应目录即可（国内源约十几分钟）；本机已放好模型可跳过这步。
 
 | 用途 | 位置 | 谁在用 |
 |------|------|------|
-| 基座模型 | `models/Qwen3-0.6B` | local_lora 后端 |
-| 本项目微调权重 | `output/project3_legal_service` | local_lora 后端 |
+| 基座模型 | `models/Qwen3-0.6B` | local_lora 后端（可选） |
+| 本项目微调权重 | `output/project3_legal_service` | local_lora 后端（已随仓库提供） |
 | 检索嵌入 | `models/bge-base-zh-v1.5` | 所有后端共用的检索链路 |
 | 精排模型 | `models/bge-reranker-base` | 所有后端共用的检索链路 |
 
-两条命令：
+### 第 2 步：装依赖并启动
 
 ```bash
-python tt.py serve
+pip install -r requirements.txt
+python main.py serve
 ```
 
 看到 `服务已就绪: http://127.0.0.1:8000` 就启动好了，浏览器会自动打开。没自动打开就手动访问 http://127.0.0.1:8000 。
@@ -56,12 +59,12 @@ python tt.py serve
 其他启动方式：
 
 ```bash
-python tt.py serve --port 8080             # 换端口
-python tt.py serve --no_browser            # 不自动开浏览器
-python tt.py serve --reload                # 改代码自动重启
+python main.py serve --port 8080             # 换端口
+python main.py serve --no_browser            # 不自动开浏览器
+python main.py serve --reload                # 改代码自动重启
 ```
 
-默认后端就是 `local_lora`（本地微调模型），页面顶部下拉框可以随时切到 ollama 或 DeepSeek，不用重启服务。
+配置里的默认后端是 `local_lora`（本地微调模型，还需额外准备 `models/Qwen3-0.6B` 和 `peft`）。想最快跑通，把 `.env.example` 复制为 `.env` 填上 Key 后用 `python main.py serve --backend deepseek` 启动即可；页面顶部下拉框能随时在三个后端间切换，不用重启服务。
 
 ## 二、Ollama 从零到用起来
 
@@ -192,7 +195,7 @@ curl http://127.0.0.1:8000/api/backends
 服务默认只监听 `127.0.0.1`（本机），要让别的机器也能访问，改成监听所有网卡：
 
 ```bash
-python tt.py serve --host 0.0.0.0 --port 8000
+python main.py serve --host 0.0.0.0 --port 8000
 ```
 
 其他人用浏览器打开 `http://你的内网IP:8000`（你这台机器是 `http://192.168.1.2:8000`，实际 IP 用 `ipconfig` 查）。
@@ -316,15 +319,15 @@ curl -X POST http://127.0.0.1:8000/api/search -H "Content-Type: application/json
 ## 八、命令行入口
 
 ```bash
-python tt.py serve                      启动服务（自动打开浏览器）
-python tt.py serve --backend local_lora 指定后端启动
-python tt.py all                        一条龙：切分 → 训练 → 评估
-python tt.py all --profile fast         小样本快速验证链路
-python tt.py split                      只切 held-out 评估集
-python tt.py gen --num 200              弱监督数据生成（调 DeepSeek）
-python tt.py train                      只训练
-python tt.py eval                       只评估
-python tt.py infer --question "…"       命令行推理
+python main.py serve                      启动服务（自动打开浏览器）
+python main.py serve --backend local_lora 指定后端启动
+python main.py all                        一条龙：切分 → 训练 → 评估
+python main.py all --profile fast         小样本快速验证链路
+python main.py split                      只切 held-out 评估集
+python main.py gen --num 200              弱监督数据生成（调 DeepSeek）
+python main.py train                      只训练
+python main.py eval                       只评估
+python main.py infer --question "…"       命令行推理
 ```
 
 上一项目的训练与评估能力全部保留，`configs/config.yaml` 里 `serving` 与 `backends` 两段是本项目新增的，其余配置含义不变。
@@ -333,6 +336,8 @@ python tt.py infer --question "…"       命令行推理
 
 ```
 project3_legal_service/
+├── .env.example              环境变量模板（复制为 .env 后填 Key）
+├── requirements.txt          依赖清单
 ├── configs/config.yaml        唯一配置文件（含新增的 serving / backends 段）
 ├── data/                      法条数据、训练集、测试集
 ├── index/                     FAISS 向量索引 + 切片元数据

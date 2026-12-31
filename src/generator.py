@@ -198,7 +198,7 @@ class LocalLoraBackend(BaseBackend):
         base = self.cfg["model_name_or_path"]
         lora = self.cfg["lora_path"]
         if not os.path.isdir(os.path.join(PROJECT_ROOT, lora.replace("./", ""))):
-            raise BackendError("未找到 LoRA 权重: {}. 请先运行 python tt.py train".format(lora))
+            raise BackendError("未找到 LoRA 权重: {}. 请先运行 python main.py train".format(lora))
         dtype = self.resolve_dtype(self.cfg.get("dtype", "auto"))
         print("[LocalLoraBackend] 加载 {} + {} ({})".format(base, lora, dtype))
         model = AutoModelForCausalLM.from_pretrained(
@@ -221,7 +221,7 @@ class LocalLoraBackend(BaseBackend):
     def available(self):
         lora = os.path.join(PROJECT_ROOT, self.cfg["lora_path"].replace("./", ""))
         if not os.path.isdir(lora):
-            return False, "未找到 LoRA 权重: {}. 请先运行 python tt.py train".format(lora)
+            return False, "未找到 LoRA 权重: {}. 请先运行 python main.py train".format(lora)
         return True, "ok: {} + {}".format(self.cfg["model_name_or_path"], self.cfg["lora_path"])
 
     def _gen_kwargs(self, inputs, **kwargs):

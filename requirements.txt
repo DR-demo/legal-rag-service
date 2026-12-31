@@ -1,0 +1,27 @@
+# 实测环境: Python 3.11 / torch 2.15.0+cpu / transformers 4.46.3
+# 安装: pip install -r requirements.txt
+
+# --- 服务与检索链路（必需）---
+fastapi
+uvicorn
+pyyaml
+python-dotenv
+requests
+pydantic
+numpy
+faiss-cpu
+sentence-transformers
+transformers
+torch
+rank-bm25
+jieba
+
+# --- 生成后端按需安装 ---
+peft               # local_lora: 加载本项目微调的 LoRA 权重
+langchain-openai   # deepseek: 云端 API 后端
+# ollama 后端不依赖额外 Python 包，另装 Ollama 并拉取模型即可
+
+# --- 训练 / 评估 / 弱监督数据生成 ---
+datasets
+sacrebleu
+rouge-chinese

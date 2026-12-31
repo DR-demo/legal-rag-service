@@ -23,9 +23,9 @@
   9. 上线门槛   配置化阈值逐条判定 PASS / FAIL
 
 运行:
-  python tt.py eval                     # 全量评估 (含 RAG 引用校验)
-  python tt.py eval --use_llm_judge     # 额外启用 LLM 裁判 (需 .env 配置 DeepSeek)
-  python tt.py eval --skip_general      # 跳过通用基准集
+  python main.py eval                     # 全量评估 (含 RAG 引用校验)
+  python main.py eval --use_llm_judge     # 额外启用 LLM 裁判 (需 .env 配置 DeepSeek)
+  python main.py eval --skip_general      # 跳过通用基准集
   python -m src.evaluate --gen_batch_size 4 --ppl_batch_size 1   # 显存不足时调小
 """
 import os
@@ -1419,7 +1419,7 @@ def main():
         cfg_eval["law_knowledge_file"], cfg_eval.get("law_total_articles"))
 
     if not heldout_data:
-        print("[警告] 未找到 held-out 集 ({}), 分布敏感指标将缺失. 请先运行: python tt.py split".format(
+        print("[警告] 未找到 held-out 集 ({}), 分布敏感指标将缺失. 请先运行: python main.py split".format(
             heldout_file))
 
     grounding = None
