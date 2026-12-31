@@ -22,6 +22,34 @@ with open(os.path.join(PROJECT_ROOT, "configs", "config.yaml"), "r", encoding="u
 
 RAG_CFG = CONFIG["rag"]
 
+CN_DIGITS = {"零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+             "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def cn2int(text):
+    """把 '五百八十五' / '585' 这类条号统一成整数, 供引用守卫比对."""
+    text = text.strip()
+    if text.isdigit():
+        return int(text)
+    if not text:
+        return None
+    total, section = 0, 0
+    for ch in text:
+        if ch in CN_DIGITS:
+            section = CN_DIGITS[ch]
+        elif ch == "十":
+            total += (section if section else 1) * 10
+            section = 0
+        elif ch == "百":
+            total += (section if section else 1) * 100
+            section = 0
+        elif ch == "千":
+            total += (section if section else 1) * 1000
+            section = 0
+        else:
+            return None
+    return total + section
+
 
 def abs_path(p):
     """配置里的相对路径统一按项目根解析, 避免换工作目录后找不到模型."""
@@ -385,10 +413,25 @@ def get_service():
 
 
 def article_numbers(contexts):
-    """抽取检索结果里的条号整数集合, 供引用守卫比对."""
+    """抽取检索结果里的条号整数集合, 供引用守卫比对.
+
+    索引里的 article_number 是中文写法('第五百八十五条'), 回答里的引用也是
+    '第X条', 两边都统一成整数后才能比对; 兼容纯阿拉伯数字写法.
+    """
     nums = set()
     for ctx in contexts:
-        m = re.search(r"\d+", str(ctx.get("article_number", "")))
-        if m:
-            nums.add(int(m.group()))
+        raw = str(ctx.get("article_number", "")).strip()
+        m = re.search(r"第([0-9零一二三四五六七八九十百千]{1,12})条", raw)
+        if not m:
+            # 兼容没有 '第...条' 包裹的写法
+            raw = raw.removeprefix("第").removesuffix("条")
+            m = re.fullmatch(r"[0-9零一二三四五六七八九十百千]{1,12}", raw)
+            if not m:
+                continue
+            raw = m.group()
+        else:
+            raw = m.group(1)
+        num = cn2int(raw)
+        if num is not None:
+            nums.add(num)
     return nums

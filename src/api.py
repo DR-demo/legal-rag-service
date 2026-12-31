@@ -25,7 +25,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from src.rag_service import article_numbers
+from src.rag_service import article_numbers, cn2int
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(PROJECT_ROOT, "configs", "config.yaml"), "r", encoding="utf-8") as f:
@@ -38,36 +38,7 @@ RAG_CFG = CONFIG["rag"]
 SERVE_CFG["backend"] = os.environ.get("PROJECT3_BACKEND") or SERVE_CFG["backend"]
 WEB_DIR = os.path.join(PROJECT_ROOT, SERVE_CFG["web_dir"])
 
-CN_DIGITS = {"零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
-             "六": 6, "七": 7, "八": 8, "九": 9}
-
-
 # 引用守卫: 从回答里抽出法条条号, 检查是否落在检索到的法条集合内
-def cn2int(text):
-    """把 '五百八十五' / '585' 这类条号统一成整数."""
-    text = text.strip()
-    if text.isdigit():
-        return int(text)
-    if not text:
-        return None
-    total, section = 0, 0
-    for ch in text:
-        if ch in CN_DIGITS:
-            section = CN_DIGITS[ch]
-        elif ch == "十":
-            total += (section if section else 1) * 10
-            section = 0
-        elif ch == "百":
-            total += (section if section else 1) * 100
-            section = 0
-        elif ch == "千":
-            total += (section if section else 1) * 1000
-            section = 0
-        else:
-            return None
-    return total + section
-
-
 def extract_cited_articles(answer):
     """抽出回答中出现的 '第X条' 条号 (去重保序)."""
     found = []
