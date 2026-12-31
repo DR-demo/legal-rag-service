@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="758" viewBox="0 0 470 758" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif">
+<rect width="470" height="758" fill="#ffffff"/>
+<rect x="20" y="18" width="12" height="12" fill="#9aa5b1"/>
+<text x="38" y="28" font-size="12" fill="#1f2328">基座</text>
+<rect x="80" y="18" width="12" height="12" fill="#c0392b"/>
+<text x="98" y="28" font-size="12" fill="#1f2328">微调后</text>
+<text x="20" y="60" font-size="13" font-weight="bold" fill="#1f2328">分布内 held-out 集（分布敏感指标）</text>
+<text x="20" y="85" font-size="11" fill="#57606a">ROUGE-L</text>
+<rect x="162" y="72" width="233.6" height="12" fill="#9aa5b1" rx="2"/>
+<text x="401.6" y="82" font-size="10" fill="#57606a">0.190</text>
+<rect x="162" y="86" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="96" font-size="10" fill="#57606a">0.203</text>
+<text x="20" y="121" font-size="11" fill="#57606a">BLEU / 100</text>
+<rect x="162" y="108" width="248.9" height="12" fill="#9aa5b1" rx="2"/>
+<text x="416.9" y="118" font-size="10" fill="#57606a">0.091</text>
+<rect x="162" y="122" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="132" font-size="10" fill="#57606a">0.091</text>
+<text x="20" y="157" font-size="11" fill="#57606a">结构合规率</text>
+<rect x="162" y="144" width="129.6" height="12" fill="#9aa5b1" rx="2"/>
+<text x="297.6" y="154" font-size="10" fill="#57606a">0.140</text>
+<rect x="162" y="158" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="168" font-size="10" fill="#57606a">0.270</text>
+<text x="20" y="193" font-size="11" fill="#57606a">关键法条命中率</text>
+<rect x="162" y="180" width="2.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="170.0" y="190" font-size="10" fill="#57606a">0.000</text>
+<rect x="162" y="194" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="204" font-size="10" fill="#57606a">0.050</text>
+<text x="20" y="229" font-size="11" fill="#57606a">引用-检索一致性</text>
+<rect x="162" y="216" width="2.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="170.0" y="226" font-size="10" fill="#57606a">0.000</text>
+<rect x="162" y="230" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="240" font-size="10" fill="#57606a">0.031</text>
+<text x="20" y="292" font-size="13" font-weight="bold" fill="#1f2328">手写泛化集（风格无关指标）</text>
+<text x="20" y="317" font-size="11" fill="#57606a">结构合规率</text>
+<rect x="162" y="304" width="150.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="318.0" y="314" font-size="10" fill="#57606a">0.150</text>
+<rect x="162" y="318" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="328" font-size="10" fill="#57606a">0.250</text>
+<text x="20" y="353" font-size="11" fill="#57606a">引用精确率</text>
+<rect x="162" y="340" width="250.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="418.0" y="350" font-size="10" fill="#57606a">1.000</text>
+<rect x="162" y="354" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="364" font-size="10" fill="#57606a">1.000</text>
+<text x="20" y="389" font-size="11" fill="#57606a">引用-检索一致性</text>
+<rect x="162" y="376" width="250.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="418.0" y="386" font-size="10" fill="#57606a">0.050</text>
+<rect x="162" y="390" width="2.0" height="12" fill="#c0392b" rx="2"/>
+<text x="170.0" y="400" font-size="10" fill="#57606a">0.000</text>
+<text x="20" y="425" font-size="11" fill="#57606a">关键法条命中率</text>
+<rect x="162" y="412" width="250.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="418.0" y="422" font-size="10" fill="#57606a">0.017</text>
+<rect x="162" y="426" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="436" font-size="10" fill="#57606a">0.017</text>
+<text x="20" y="461" font-size="11" fill="#57606a">越界编造率（越低越好）</text>
+<rect x="162" y="448" width="2.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="170.0" y="458" font-size="10" fill="#57606a">0.000</text>
+<rect x="162" y="462" width="2.0" height="12" fill="#c0392b" rx="2"/>
+<text x="170.0" y="472" font-size="10" fill="#57606a">0.000</text>
+<text x="20" y="524" font-size="13" font-weight="bold" fill="#1f2328">通用能力（灾难性遗忘）</text>
+<text x="20" y="549" font-size="11" fill="#57606a">选择题准确率</text>
+<rect x="162" y="536" width="250.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="418.0" y="546" font-size="10" fill="#57606a">0.667</text>
+<rect x="162" y="550" width="225.0" height="12" fill="#c0392b" rx="2"/>
+<text x="393.0" y="560" font-size="10" fill="#57606a">0.600</text>
+<text x="20" y="585" font-size="11" fill="#57606a">无条件 PPL / 50（越低越好）</text>
+<rect x="162" y="572" width="250.0" height="12" fill="#9aa5b1" rx="2"/>
+<text x="418.0" y="582" font-size="10" fill="#57606a">0.564</text>
+<rect x="162" y="586" width="229.0" height="12" fill="#c0392b" rx="2"/>
+<text x="397.0" y="596" font-size="10" fill="#57606a">0.517</text>
+<text x="20" y="648" font-size="13" font-weight="bold" fill="#1f2328">指令遵循率</text>
+<text x="20" y="673" font-size="11" fill="#57606a">样本级严格遵循率</text>
+<rect x="162" y="660" width="166.7" height="12" fill="#9aa5b1" rx="2"/>
+<text x="334.7" y="670" font-size="10" fill="#57606a">0.100</text>
+<rect x="162" y="674" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="684" font-size="10" fill="#57606a">0.150</text>
+<text x="20" y="709" font-size="11" fill="#57606a">指令级宽松遵循率</text>
+<rect x="162" y="696" width="236.1" height="12" fill="#9aa5b1" rx="2"/>
+<text x="404.1" y="706" font-size="10" fill="#57606a">0.597</text>
+<rect x="162" y="710" width="250.0" height="12" fill="#c0392b" rx="2"/>
+<text x="418.0" y="720" font-size="10" fill="#57606a">0.632</text>
+</svg>

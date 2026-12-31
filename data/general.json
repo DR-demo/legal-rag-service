@@ -1,0 +1,197 @@
+[
+  {
+    "type": "qa",
+    "category": "常识",
+    "question": "中国的首都是哪座城市？",
+    "reference_answer": "北京。北京是中华人民共和国的首都，是全国的政治中心、文化中心。"
+  },
+  {
+    "type": "qa",
+    "category": "常识",
+    "question": "水在标准大气压下的沸点是多少摄氏度？",
+    "reference_answer": "100 摄氏度。在标准大气压下，水的沸点是 100℃，凝固点是 0℃。"
+  },
+  {
+    "type": "qa",
+    "category": "常识",
+    "question": "一年有几个季节？分别是什么？",
+    "reference_answer": "一年有四个季节，分别是春季、夏季、秋季、冬季。"
+  },
+  {
+    "type": "qa",
+    "category": "数学",
+    "question": "计算：23 乘以 47 等于多少？",
+    "reference_answer": "23 × 47 = 1081。"
+  },
+  {
+    "type": "qa",
+    "category": "数学",
+    "question": "一个长方形的长是 8 厘米，宽是 5 厘米，它的面积是多少平方厘米？",
+    "reference_answer": "面积是 40 平方厘米。长方形面积等于长乘以宽，即 8 × 5 = 40。"
+  },
+  {
+    "type": "qa",
+    "category": "数学",
+    "question": "小明买了 3 本书，每本 12 元，他付了 50 元，应该找回多少钱？",
+    "reference_answer": "应该找回 14 元。3 本书共 36 元，50 - 36 = 14 元。"
+  },
+  {
+    "type": "qa",
+    "category": "语言",
+    "question": "请把下面这句话改写成更正式的表达：'这个东西不太好，我想换一个。'",
+    "reference_answer": "该商品存在质量问题，我希望能够予以更换。"
+  },
+  {
+    "type": "qa",
+    "category": "语言",
+    "question": "用一句话概括：昨天下午下了一场大雨，路上的行人都撑起了伞，公交车也因为堵车晚点了半个小时。",
+    "reference_answer": "昨天下午大雨导致交通拥堵，公交车晚点半小时。"
+  },
+  {
+    "type": "qa",
+    "category": "语言",
+    "question": "请把'欢迎您来我公司参观指导'翻译成英文。",
+    "reference_answer": "Welcome to visit our company and give us your guidance."
+  },
+  {
+    "type": "qa",
+    "category": "语言",
+    "question": "请写一条请假短信，向领导说明因感冒需要在家休息一天。",
+    "reference_answer": "领导您好，我今天感冒发烧，需要在家休息一天，特向您请假，工作上的急事可以微信联系我，谢谢。"
+  },
+  {
+    "type": "qa",
+    "category": "知识",
+    "question": "太阳系中距离太阳最近的行星是哪一颗？",
+    "reference_answer": "水星。水星是太阳系八大行星中距离太阳最近的一颗。"
+  },
+  {
+    "type": "qa",
+    "category": "知识",
+    "question": "《静夜思》的作者是谁？",
+    "reference_answer": "李白。《静夜思》是唐代诗人李白的作品，其中'举头望明月，低头思故乡'广为流传。"
+  },
+  {
+    "type": "qa",
+    "category": "知识",
+    "question": "计算机中 1 GB 等于多少 MB？",
+    "reference_answer": "1 GB 等于 1024 MB（按二进制换算）。"
+  },
+  {
+    "type": "qa",
+    "category": "知识",
+    "question": "请解释什么是人工智能。",
+    "reference_answer": "人工智能是计算机科学的一个分支，研究如何让机器模拟人类的智能行为，如学习、推理、感知、理解和生成语言等。"
+  },
+  {
+    "type": "qa",
+    "category": "知识",
+    "question": "为什么要定期给手机和电脑更新系统？",
+    "reference_answer": "系统更新可以修复已知的安全漏洞、修复软件缺陷、提升运行稳定性和兼容性，并带来新功能，从而降低被攻击和出故障的风险。"
+  },
+  {
+    "type": "choice",
+    "category": "常识",
+    "question": "下列哪种动物是哺乳动物？",
+    "options": ["鲨鱼", "鲸鱼", "鳄鱼", "章鱼"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "常识",
+    "question": "一天有多少个小时？",
+    "options": ["12", "24", "36", "48"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "数学",
+    "question": "15 + 27 等于多少？",
+    "options": ["32", "42", "52", "62"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "数学",
+    "question": "如果一个数是 6 的 7 倍，这个数是多少？",
+    "options": ["36", "42", "48", "54"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "数学",
+    "question": "100 减去 37 等于多少？",
+    "options": ["53", "63", "73", "77"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "知识",
+    "question": "地球上面积最大的大洋是哪一个？",
+    "options": ["大西洋", "印度洋", "太平洋", "北冰洋"],
+    "answer": "C"
+  },
+  {
+    "type": "choice",
+    "category": "知识",
+    "question": "人体最大的器官是什么？",
+    "options": ["心脏", "肝脏", "皮肤", "肺"],
+    "answer": "C"
+  },
+  {
+    "type": "choice",
+    "category": "知识",
+    "question": "下列哪种能源属于可再生能源？",
+    "options": ["煤炭", "石油", "天然气", "风能"],
+    "answer": "D"
+  },
+  {
+    "type": "choice",
+    "category": "知识",
+    "question": "《红楼梦》的作者是谁？",
+    "options": ["罗贯中", "施耐庵", "吴承恩", "曹雪芹"],
+    "answer": "D"
+  },
+  {
+    "type": "choice",
+    "category": "语言",
+    "question": "下列词语中，哪个是'高兴'的近义词？",
+    "options": ["悲伤", "愉快", "愤怒", "恐惧"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "语言",
+    "question": "'守株待兔'这个成语主要用来比喻什么？",
+    "options": ["勤劳致富", "不劳而获、死守经验不知变通", "勇敢无畏", "团结协作"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "逻辑",
+    "question": "如果所有的猫都怕水，而小花是一只猫，那么可以推出什么？",
+    "options": ["小花不怕水", "小花怕水", "小花是狗", "无法判断小花的品种"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "逻辑",
+    "question": "数列 2, 4, 6, 8, 下一个数是多少？",
+    "options": ["9", "10", "11", "12"],
+    "answer": "B"
+  },
+  {
+    "type": "choice",
+    "category": "逻辑",
+    "question": "小明比小红高，小红比小刚高，那么谁最矮？",
+    "options": ["小明", "小红", "小刚", "一样高"],
+    "answer": "C"
+  },
+  {
+    "type": "choice",
+    "category": "常识",
+    "question": "在炎热的夏天，穿什么颜色的衣服通常会感觉更凉爽？",
+    "options": ["黑色", "深蓝色", "白色", "紫色"],
+    "answer": "C"
+  }
+]

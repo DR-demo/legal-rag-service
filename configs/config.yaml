@@ -1,0 +1,412 @@
+#全局配置: RAG + LLM + 微调 + 评估 + 数据, 全部集中在这一个文件
+#运行档位: 切这一项即可在全量 / 快速验证之间切换, 不需要改任何其他配置.
+#full  848 条训练 + 52 条测试, 3 epoch,  用于出正式结论
+#fast  150 条训练 + 20 条测试, 1 epoch,  几分钟验证链路是否跑得通
+#档位只决定用哪份数据和训练几轮, 代码路径完全一致.
+
+profile: "full"
+
+# 各档位的训练轮数与生成长度. 数据文件名按 data/{用途}_{档位}.json 推导.
+profiles:
+  full:
+    num_train_epochs: 3
+    max_new_tokens: 512
+  fast:
+    num_train_epochs: 1
+    max_new_tokens: 256
+
+rag:
+  data_path: "data/civil_code.json"      # 完整民法典 1260 条
+  index_dir: "index"
+  embedding_model: "./models/bge-base-zh-v1.5"
+  top_k: 5                               # 最终送进提示词的法条数
+  rrf_k: 60
+  candidate_k: 20                        # 两路检索各自的候选池, 融合/重排后截到 top_k
+  fusion: "weighted"                     # weighted 加权融合 | rrf 固定公式融合
+  vector_weight: 0.6                     # 仅 fusion=weighted 生效, 两者不必和为 1
+  bm25_weight: 0.4
+  dedup_same_article: true               # 同一条号只保留一个切片 (条级与款级重叠时合并)
+  min_paragraph_chars: 20                # 短于此长度的款级切片自动升级为所属整条
+  rerank:
+    enabled: true                        # 候选池用交叉编码器精排, CPU 可跑
+    model: "./models/bge-reranker-base"
+    device: "cpu"
+    max_length: 512
+  query_rewrite:
+    enabled: true                        # 口语问题先改写成法律术语检索词再检索
+    backend: "auto"                      # auto 跟随主后端 | ollama | deepseek | local_lora
+    max_tokens: 64
+  off_topic_guard:
+    enabled: true                        # 与法律无关的话题直接拒答, 不走 RAG
+    # 含任一关键词才按法律问题处理; 否则一律拒答 (不检索、不生成), 避免用法律模型硬答非法律问题 (这是最简单实现)
+    legal_keywords:
+      - 法律
+      - 法规
+      - 法条
+      - 民法典
+      - 宪法
+      - 刑法
+      - 合同
+      - 违约
+      - 赔偿
+      - 损失
+      - 离婚
+      - 结婚
+      - 婚姻
+      - 继承
+      - 遗嘱
+      - 物权
+      - 债权
+      - 债务
+      - 抵押
+      - 质押
+      - 租赁
+      - 买卖
+      - 担保
+      - 侵权
+      - 起诉
+      - 诉讼
+      - 法院
+      - 法官
+      - 判决
+      - 仲裁
+      - 律师
+      - 被告
+      - 原告
+      - 证人
+      - 证据
+      - 权利
+      - 义务
+      - 抚养
+      - 赡养
+      - 收养
+      - 监护
+      - 房产
+      - 房屋
+      - 产权
+      - 物业
+      - 宅基地
+      - 邻里
+      - 噪音
+      - 漏水
+      - 工伤
+      - 劳动
+      - 工资
+      - 社保
+      - 公司
+      - 股东
+      - 合伙
+      - 破产
+      - 商标
+      - 专利
+      - 著作权
+      - 知识产权
+      - 犯罪
+      - 刑罚
+      - 拘留
+      - 取保候审
+      - 借条
+      - 欠款
+      - 借款
+      - 利息
+      - 定金
+      - 订金
+      - 押金
+      - 格式条款
+      - 霸王条款
+      - 消费者
+      - 欺诈
+      - 名誉
+      - 隐私
+      - 肖像
+      - 遗赠
+      - 赡养费
+      - 抚养费
+      - 监护权
+      - 机动车
+      - 交通事故
+      - 误工费
+      - 伤残
+      - 医疗
+      - 纠纷
+      - 违法
+      - 处罚
+      - 报案
+      - 上诉
+      - 执行
+      - 查封
+      - 保全
+      - 举证
+      - 调解
+      - 维权
+      - 投诉
+      - 举报
+      - 诽谤
+      - 造谣
+      - 酒驾
+      - 醉驾
+      - 诈骗
+      - 抢劫
+      - 盗窃
+      - 正当防卫
+      - 行政处罚
+      - 刑事拘留
+      - 缓刑
+      - 假释
+      - 减刑
+      - 善意取得
+      - 不当得利
+      - 无因管理
+      - 连带责任
+      - 表见代理
+      - 消费者权益
+      - 产品质量
+      - 食品安全
+      - 医疗事故
+      - 彩礼
+      - 同居
+      - 分居
+      - 探视权
+      - 打架
+      - 斗殴
+      - 工伤赔偿
+      - 加班
+      - 辞退
+      - 解除劳动合同
+      - 试用期
+      - 公积金
+      - 竞业禁止
+      - 股权转让
+      - 抽逃出资
+      - 法定代表人
+      - 连带责任保证
+      - 一般保证
+      - 赠与
+      - 遗赠扶养
+      - 继承开始
+      - 法定继承
+      - 代位继承
+      - 转继承
+      - 夫妻共同财产
+      - 个人财产
+      - 婚前财产
+      - 夫妻共同债务
+      - 正当防卫
+      - 紧急避险
+      - 无民事行为能力
+      - 限制民事行为能力
+      - 代理
+      - 委托
+      - 居间
+      - 行纪
+      - 融资租赁
+      - 建设工程
+      - 承揽
+      - 运输
+      - 保管
+      - 仓储
+      - 委托合同
+      - 行纪合同
+      - 居间合同
+      - 技术合同
+      - 合伙合同
+      - 建设用地使用权
+      - 宅基地使用权
+      - 地役权
+      - 占有
+      - 善意第三人
+      - 流质契约
+      - 流质
+      - 让与担保
+      - 最高额抵押
+      - 最高额质押
+      - 权利质权
+      - 留置权
+      - 先诉抗辩权
+      - 同时履行抗辩权
+      - 不安抗辩权
+      - 撤销权
+      - 代位权
+      - 抵销
+      - 提存
+      - 要约
+      - 承诺
+      - 格式条款
+      - 免责条款
+      - 缔约过失
+      - 效力待定
+      - 可撤销
+      - 无效
+      - 解除
+      - 终止
+      - 违约责任
+      - 缔约
+      - 意思表示
+      - 民事法律行为
+      - 法律后果
+      - 请求权
+      - 抗辩权
+    reply: "我是专注于中国法律问题的智能助手，只回答与法律相关的话题。您的问题看起来与法律无关，我暂不作答。如果您有合同、婚姻、继承、物权、债权、劳动、侵权、交通事故等方面的法律疑问，欢迎继续提问。"
+  cache:
+    enabled: true                        # 检索结果与查询改写结果缓存
+    max_size: 500
+
+llm:
+  base_url: ""
+  api_key: ""
+  model: "deepseek-chat"
+  temperature: 0.3
+  max_tokens: 2048
+
+model:
+  model_name_or_path: "./models/Qwen3-0.6B"
+  trust_remote_code: true
+  use_fast_tokenizer: false
+
+lora:
+  r: 16
+  lora_alpha: 32                         # alpha = r * 2, 缩放比 2
+  lora_dropout: 0.05
+  target_modules:                        # Qwen 注意力 + MLP
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "./output/project3_legal_service"
+  # 8GB 显存实测:
+  # train B=4 峰值 6.22GB, eval B=4 峰值 4.95GB, 两块峰值叠加会顶满显存,
+  # 触发分配器反复同步回收, 训练速度慢 5 倍. 故训练 B=2 + 累积 8 保持有效批大小 16.
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8         # 有效批大小 = 2 * 8 = 16
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  logging_steps: 5
+  save_steps: 50
+  save_total_limit: 2
+  # 实测训练样本 token 长度 P50=511 / P95=590 / P100=614, 768 已留足余量
+  max_length: 768
+  bf16: true
+  gradient_checkpointing: true
+  optim: "adamw_torch"
+  report_to: "tensorboard"
+  seed: 42
+  # 用 held-out 集算 eval_loss 判断过拟合; 设为 "no" 可关闭
+  eval_strategy: "epoch"
+  per_device_eval_batch_size: 1
+
+workspace:
+  # 训练/测试集按档位推导: data/train_{profile}.json / data/test_{profile}.json
+  # train_file 必须指向 split 切分后的产物, 不能指向原始池,
+  # 否则 held-out 被模型背过, 分布内指标 (PPL/ROUGE) 全部失去意义.
+  train_file: "./data/train_split.json"  # split 产物, 训练实际读取
+  heldout_file: "./data/heldout.json"    # split 产物, 分布内评估用
+  split_ratio: 0.13                      # held-out 占比
+
+data_generation:
+  # 弱监督生成 (python tt.py gen) 的质量门槛
+  required_marks:
+    - "【法律定性】"
+    - "【法条依据】"
+    - "【法律分析】"
+    - "【结论】"
+  min_output_chars: 200
+  max_output_chars: 2000
+
+evaluation:
+  output_dir: "./output/evaluation"
+  law_knowledge_file: "./data/civil_code.json"
+  general_test_file: "./data/general.json"
+  ifeval_file: "./data/ifeval.json"
+  # 民法典共 1260 条. 本地库已收录全部条文, 因此"条号是否真实存在"不再有鉴别力
+  # (引用精确率恒为 1, 越界编造率恒为 0), 引用质量改由"引用-检索一致性"把关.
+  law_total_articles: 1260
+  gen_batch_size: 8                      # 批量生成 (串行生成慢 10 倍以上)
+  ppl_batch_size: 2                      # PPL 前向批大小 (logits 显存敏感)
+  ppl_max_length: 1536
+  bootstrap_samples: 2000
+  # 引用-检索一致性: 用 RAG 检索该问题应相关的法条, 校验引用是否落在检索集合内,
+  # 衡量"引用的法条是否相关", 而不只是"条号是否存在".
+  rag_grounding_top_k: 5
+  use_rag_grounding: true
+  format_marks:
+    - "【法律定性】"
+    - "【法条依据】"
+    - "【法律分析】"
+    - "【结论】"
+  disclaimer_keys:
+    - "仅供参考"
+    - "咨询专业律师"
+  # 上线门槛: 全部满足才判 PASS, 任一不满足即 FAIL.
+  # 未列"引用精确率"是因为本地库已是全集, 条号存在性恒真, 该指标无鉴别力.
+  gates:
+    max_hallucination_rate: 0.05         # 引用不存在条号 (越界编造) 的占比上限
+    min_retrieval_grounded: 0.30         # 引用的法条须与问题相关
+    min_key_article_recall: 0.30         # 关键法条命中率下限
+    min_format_compliance: 0.80          # 结构合规率下限
+    min_ifr_strict: 0.50                 # 指令严格遵循率下限
+    max_general_ppl_degradation: 0.20    # 通用语料 PPL 最大恶化幅度
+
+# ---------------- 服务化  ----------------
+# 生成后端三选一, 页面上可实时切换, 改这里只影响服务启动时的默认值.
+#   ollama     本地 ollama 服务, 需先安装 ollama 并拉取模型
+#   local_lora 本地 Qwen3-0.6B + 本项目微调的 LoRA, 不依赖 ollama
+#   deepseek   云端 API, 需 .env 里的 DEEPSEEK_API_KEY
+serving:
+  host: "127.0.0.1"
+  port: 8000
+  backend: "local_lora"
+  web_dir: "web"
+  auto_open_browser: true                # 启动后自动打开浏览器
+  max_question_chars: 500                # 单条问题长度上限, 防止超长输入打爆上下文
+  session:
+    max_turns: 3                         # 多轮对话保留的历史轮数 (超出丢弃最早的)
+    answer_chars: 600                    # 历史里单条回答截断长度, 防止 prompt 越堆越长
+    max_sessions: 100                    # 内存里最多保留的会话数
+  citation_guard:
+    enabled: true                        # 校验回答引用的条号是否落在检索集合内, 前端标红提示
+
+backends:
+  ollama:
+    base_url: "http://127.0.0.1:11434"
+    model: "qwen3:1.7b"                  # 8GB 显存推荐 1.7b/4b
+    temperature: 0.3
+    num_predict: 1024                    # 单次回答最大 token
+    num_ctx: 4096
+    keep_alive: "10m"                    # 模型常驻显存时长, 设 0 则每次请求后释放
+    timeout: 300                         # 非流式: 一次完整生成的总超时
+    stream_read_timeout: 30
+  local_lora:
+    model_name_or_path: "./models/Qwen3-0.6B"
+    lora_path: "./output/project3_legal_service"
+    max_new_tokens: 512
+    # auto: 显卡算力 >= 8.0 用 bf16, 否则用 fp16
+    # 没有 bf16 原生指令, 用 bf16 会退化成软件模拟
+    dtype: "auto"
+    # 贪心解码的固有退化: 遇到不在训练分布内的问法会陷入词组死循环
+    # 线上服务加轻微重复惩罚抑制, 评估脚本仍用 1.0, 保持与上一项目的指标口径一致.
+    repetition_penalty: 1.05
+    # 重复退化终止: 贪心解码陷入词组死循环时立刻停
+    # 判定: 尾部 n 个 token 的元组 重复出现达到 max 次即停止生成
+    repeat_stop_ngram: 16
+    repeat_stop_max: 4
+    # 把 LoRA 权重合并进基座再推理. 不合并时每层多两次小矩阵乘, 单条逐 token 生成时
+    # kernel launch 开销被放大, 实测 93ms/token -> 50ms/token.
+    merge_lora: true
+    # 单次生成硬超时 (秒). 超过就强制停, 防止贪心死循环
+    max_generate_seconds: 90
+    timeout: 300
+  deepseek:
+    model: "deepseek-chat"
+    temperature: 0.3
+    max_tokens: 2048
+    timeout: 120

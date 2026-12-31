@@ -1,0 +1,33 @@
+# ---------- 敏感信息 ----------
+.env
+.env.local
+*.key
+*.pem
+
+# ---------- 本地大模型权重 ----------
+# 单个文件超过 GitHub 100MB 上限, 且合计约 1.5GB, 不入库.
+# 克隆后按 models/README.md 从 ModelScope 手动获取, 下载好的文件放在这些目录里即可.
+models/*
+!models/README.md
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# ---------- IDE / 系统 ----------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+jieba.cache

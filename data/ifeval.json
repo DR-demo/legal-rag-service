@@ -1,0 +1,179 @@
+[
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "合同中约定员工离职后三年内不得从事同行业工作，且未给予任何经济补偿，该竞业限制条款是否有效？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 900}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "甲将手机借给乙使用，乙未经甲同意将手机卖给不知情的丙并交付，丙能否取得该手机的所有权？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "min_chars", "value": 300}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，且回答必须非常简短",
+    "input": "什么是表见代理？请简要说明。",
+    "constraints": [
+      {"type": "max_chars", "value": 150},
+      {"type": "forbid", "value": ["【法律定性】", "【法条依据】"]}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，不得使用小标题分点，只用一段连贯的文字作答",
+    "input": "无民事行为能力人独立实施的民事法律行为效力如何？",
+    "constraints": [
+      {"type": "forbid", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "max_chars", "value": 300},
+      {"type": "min_chars", "value": 50}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分点列举并回答",
+    "input": "请列举格式条款无效的常见情形。",
+    "constraints": [
+      {"type": "must_contain_any", "value": ["1.", "1、", "（1）", "一、", "第一"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 800}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，回答必须以结论开头",
+    "input": "限制民事行为能力人未经法定代理人同意，购买了一部价值两万元的手机，该买卖行为效力如何？",
+    "constraints": [
+      {"type": "must_start_with", "value": "该行为"},
+      {"type": "min_citations", "value": 1}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "承租人未经出租人同意将房屋转租给第三人，出租人能否解除合同？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "max_chars", "value": 900}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，回答中不得出现任何不确定的模糊表述",
+    "input": "合同被认定无效后，因该合同取得的财产应当如何处理？",
+    "constraints": [
+      {"type": "forbid", "value": ["可能", "也许", "或许", "大概", "一般可能"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 600}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "债务人以自己的房屋设定抵押并办理了抵押登记，后又将该房屋出售，抵押权是否受影响？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法条依据】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "max_chars", "value": 800}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，且回答末尾必须给出明确的实务建议",
+    "input": "签订合同时，如何约定违约金才能最大限度获得法院支持？",
+    "constraints": [
+      {"type": "must_contain", "value": ["建议"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 700}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题，要求逻辑层次分明",
+    "input": "甲在商场购物时因地面积水滑倒受伤，商场是否应当承担赔偿责任？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "min_chars", "value": 300}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，回答需控制在三行以内",
+    "input": "诉讼时效期间届满后，义务人自愿履行的，能否请求返还？",
+    "constraints": [
+      {"type": "max_lines", "value": 3},
+      {"type": "min_citations", "value": 1}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "保证合同未约定保证方式时，保证人应当承担何种保证责任？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 800}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，回答中必须明确区分'有效'与'可撤销'两种情形",
+    "input": "一方以欺诈手段使对方在违背真实意思的情况下实施的民事法律行为，效力如何？",
+    "constraints": [
+      {"type": "must_contain", "value": ["可撤销", "【法条依据】"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 700}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "共有物处分需要多少共有人同意？擅自处分的法律后果是什么？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "min_chars", "value": 300}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，避免使用任何 Markdown 标记符号",
+    "input": "定金与违约金能否同时适用？",
+    "constraints": [
+      {"type": "forbid", "value": ["**", "##", "|"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 500}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "未成年人打赏网络主播的款项，其监护人能否要求返还？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "max_chars", "value": 900}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律回答，回答只需给出结论和一句理由",
+    "input": "因不可抗力导致合同不能履行的，当事人是否可以免除责任？",
+    "constraints": [
+      {"type": "max_chars", "value": 120},
+      {"type": "min_citations", "value": 1}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "遗嘱人立有多份内容相抵触的遗嘱，应当以哪一份为准？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法条依据】", "【结论】"]},
+      {"type": "min_citations", "value": 1},
+      {"type": "max_chars", "value": 700}
+    ]
+  },
+  {
+    "instruction": "请根据中国法律，分析并回答以下法律问题",
+    "input": "邻居装修导致我家墙体开裂，我可以主张哪些权利？",
+    "constraints": [
+      {"type": "must_contain", "value": ["【法律定性】", "【法条依据】", "【法律分析】", "【结论】"]},
+      {"type": "min_citations", "value": 2},
+      {"type": "min_chars", "value": 300},
+      {"type": "max_chars", "value": 900}
+    ]
+  }
+]
